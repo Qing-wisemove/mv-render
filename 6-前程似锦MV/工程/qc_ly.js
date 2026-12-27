@@ -1,0 +1,28 @@
+/* 前程似锦 · 每句歌词写在画面的什么地方 */
+(() => { const L = window.QC.LY;
+Object.assign(L, {
+  1: { get rows() { return MV.M.splitLine(1, []); }, x: 960, y: 330, align: 'c', px: 128 }, 2: { get rows() { return MV.M.splitLine(2, []); }, x: 150, y: 860, px: 128 },
+  3: { get rows() { return MV.M.splitLine(3, []); }, x: 150, y: 190, px: 124 }, 4: { get rows() { return MV.M.splitLine(4, []); }, x: 960, y: 220, align: 'c', px: 124 },
+  5: { get rows() { return MV.M.splitLine(5, []); }, x: 960, y: 880, align: 'c', px: 128 }, 6: { get rows() { return MV.M.splitLine(6, []); }, x: 960, y: 640, align: 'c', px: 122 },
+  7: { get rows() { return MV.M.splitLine(7, []); }, x: 960, y: 975, align: 'c', px: 112 }, 8: { get rows() { return MV.M.splitLine(8, []); }, x: 960, y: 200, align: 'c', px: 124, tone: 'ink' },
+  9: { get rows() { return MV.M.splitLine(9, []); }, v: 1, x: 250, y: 200, px: 116 }, 10: { get rows() { return MV.M.splitLine(10, []); }, x: 130, y: 250, px: 116, lead: 1.06 },
+  11: { get rows() { return MV.M.splitLine(11, []); }, x: 130, y: 240, px: 124 }, 12: { get rows() { return MV.M.splitLine(12, []); }, x: 960, y: 210, align: 'c', px: 124 },
+  13: { get rows() { return MV.M.splitLine(13, [4]); }, x: 130, y: 330, px: 128, indent: .6 }, 14: { get rows() { return MV.M.splitLine(14, []); }, x: 960, y: 985, align: 'c', px: 104 },
+  15: { get rows() { return MV.M.splitLine(15, [6]); }, x: 130, y: 230, px: 128, indent: .7 }, 16: { get rows() { return MV.M.splitLine(16, [4]); }, x: 130, y: 760, px: 122, indent: .5 },
+  17: { get rows() { return MV.M.splitLine(17, [4]); }, x: 110, y: 250, px: 118, indent: .3 }, 18: { get rows() { return MV.M.splitLine(18, [4]); }, x: 110, y: 160, px: 118, indent: .3 },
+  19: { get rows() { return MV.M.splitLine(19, [6]); }, x: 90, y: 250, px: 108, indent: .3 }, 20: { get rows() { return MV.M.splitLine(20, [4]); }, x: 960, y: 820, align: 'c', px: 112 },
+  21: { get rows() { return MV.M.splitLine(21, [4, 6]); }, x: 70, y: 200, px: 92, gap: 1.5 }, 22: { get rows() { return MV.M.splitLine(22, []); }, x: 960, y: 150, align: 'c', px: 128, lead: 1.3, hold: 2 },
+  23: { get rows() { return MV.M.splitLine(23, []); }, x: 130, y: 230, px: 124, tone: 'warm' }, 24: { get rows() { return MV.M.splitLine(24, []); }, x: 1790, y: 880, align: 'r', px: 124, tone: 'warm' },
+  25: { get rows() { return MV.M.splitLine(25, []); }, x: 150, y: 190, px: 124, tone: 'warm' }, 26: { get rows() { return MV.M.splitLine(26, []); }, x: 960, y: 200, align: 'c', px: 124, tone: 'warm' },
+  27: { get rows() { return MV.M.splitLine(27, []); }, x: 130, y: 220, px: 124, tone: 'warm' }, 28: { get rows() { return MV.M.splitLine(28, []); }, x: 130, y: 220, px: 124, tone: 'warm' },
+  29: { get rows() { return MV.M.splitLine(29, []); }, v: 1, x: 220, y: 210, px: 124, tone: 'warm' }, 30: { get rows() { return MV.M.splitLine(30, []); }, x: 960, y: 210, align: 'c', px: 124, lead: 1.5, tone: 'warm' },
+  31: { get rows() { return MV.M.splitLine(31, []); }, x: 960, y: 210, align: 'c', px: 122, tone: 'warm' }, 32: { get rows() { return MV.M.splitLine(32, []); }, x: 130, y: 230, px: 124, tone: 'warm' },
+  33: { get rows() { return MV.M.splitLine(33, []); }, x: 130, y: 230, px: 124, tone: 'ink' }, 34: { get rows() { return MV.M.splitLine(34, []); }, x: 960, y: 220, align: 'c', px: 124, tone: 'warm' },
+  35: { get rows() { return MV.M.splitLine(35, [4]); }, x: 130, y: 330, px: 124, indent: .5, tone: 'warm' }, 36: { get rows() { return MV.M.splitLine(36, []); }, x: 960, y: 985, align: 'c', px: 104, tone: 'warm' },
+  37: { get rows() { return MV.M.splitLine(37, [6]); }, x: 130, y: 220, px: 126, indent: .6, tone: 'warm' }, 38: { get rows() { return MV.M.splitLine(38, [4]); }, x: 960, y: 800, align: 'c', px: 120, tone: 'warm' },
+  39: { get rows() { return MV.M.splitLine(39, [4]); }, x: 640, y: 930, px: 98, indent: 4.75, gap: 0, tone: 'warm' }, 40: { get rows() { return MV.M.splitLine(40, [4]); }, x: 960, y: 815, align: 'c', px: 112, tone: 'warm' },
+  41: { get rows() { return MV.M.splitLine(41, [6]); }, x: 370, y: 1002, px: 86, indent: 7.0, gap: 0, tone: 'warm' }, 42: { get rows() { return MV.M.splitLine(42, [4]); }, x: 268, y: 975, px: 100, indent: 4.9, gap: 0 },
+  43: { get rows() { return MV.M.splitLine(43, [4, 6]); }, x: 70, y: 200, px: 92, gap: 1.5, tone: 'warm' }, 44: { get rows() { return MV.M.splitLine(44, []); }, x: 960, y: 200, align: 'c', px: 128, lead: 1.3, hold: 1.4, tone: 'warm' },
+  45: { get rows() { return MV.M.splitLine(45, []); }, x: 960, y: 700, align: 'c', px: 118 }, 46: { gap: 1.62, get rows() { return MV.M.splitLine(46, [4]); }, x: 150, y: 190, px: 124, indent: .5 },
+  47: { gap: 1.62, get rows() { return MV.M.splitLine(47, [4]); }, x: 100, y: 330, px: 112, indent: .2 }, 48: { gap: 1.62, get rows() { return MV.M.splitLine(48, [2]); }, x: 130, y: 330, px: 118, indent: .5, hold: .5 },
+}); })();

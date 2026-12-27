@@ -1,0 +1,2 @@
+else if(mat==21){float r=length(L.xz);vec3 pk=mix(vec3(.80,.30,.42),vec3(.97,.74,.78),smoothstep(.12,.85,r));pk=mix(pk,vec3(.99,.90,.90),smoothstep(.75,1.05,r)*.55);float vein=.93+.07*sin(atan(L.z,L.x)*55.);c=pk*vein*(.40+.62*sky)*mix(.62,1.10,E.y)*(.90+.18*E.x);c+=vec3(.18,.08,.09)*(back>.5?.6:.15);if(L.y>.42&&r<.42)c=mix(vec3(.62,.14,.20),vec3(.92,.70,.34),smoothstep(.44,.60,L.y))*(.6+.5*sky);if(r<.13)c*=vec3(.62,.38,.42);}
+ 

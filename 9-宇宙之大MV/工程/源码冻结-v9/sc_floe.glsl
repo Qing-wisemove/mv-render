@@ -1,0 +1,18 @@
+// Floes from above; their motion comes from a rigid-body run (floe_bake.py). A=(crack 0..1, split 0/1, zoom, turn) B=(-, snow,-,-)
+// H0,H1 = halves (x,y,angle), Cr = crack line, Hx = last collisions (x,y,time,strength)
+//#peng
+uniform sampler2D icem; uniform vec3 H0,H1; uniform vec2 C0,C1; uniform float Cr[24]; uniform vec4 Hx[24];
+vec3 seaf(vec2 p){float w=f2(p*5.+vec2(T*.10,T*.06)+f2(p*9.-T*.12,3),5); vec3 c=mix(vec3(.004,.020,.036),vec3(.020,.080,.115),w); float g=f2(p*22.+vec2(-T*.35,T*.2),4); c+=vec3(.30,.38,.42)*pow(sat(g*1.5-.35),6.)*.9; return c;}
+
+float crk(float y){float u=clamp((y+.95)/1.9*23.,0.,22.999); int i=int(u); return mix(Cr[i],Cr[i+1],u-float(i));}
+vec3 snowtop(vec2 q,float d,float id){float s=f2(q*vec2(4.,11.)+id*3.7,6),g=f2(q*vec2(4.,11.)+id*3.7+vec2(.06,.05),6)-s; float tone=.82+.22*h1(id*7.3); vec3 c=mix(vec3(.36,.50,.66),vec3(.98,.90,.80),sat(.55+g*6.5))*(.68+.44*s)*tone; c=mix(c,vec3(.40,.64,.76),smoothstep(.035,.0,d)*.55); c=mix(c,vec3(.95,.97,.98),smoothstep(.012,.004,d)*.8); return c;}
+void bird(inout vec3 c,vec2 q,float s,float f,float lean){vec2 g=q/s; vec2 h=vec2(dot(g,normalize(vec2(-.60,.80))),dot(g,normalize(vec2(-.80,-.60)))); float b,d=peng(vec2(h.x*1.55,h.y*.40),f,lean,.12+.1*sin(T*1.7+f),b); c=mix(c,c*vec3(.22,.33,.50),smoothstep(.03,-.03,d)*.88);
+ float bd=el(g-vec2(0.,.02),vec2(.17,.14)); c=mix(c,vec3(.018,.021,.030)+vec3(.9,.66,.42)*.40*smoothstep(-.09,.0,bd)*sat(g.x+g.y+.1)*3.,smoothstep(.02,-.02,bd)); vec2 hp=vec2(.075*f+lean*.6,.085); c=mix(c,vec3(.028,.031,.042),smoothstep(.02,-.02,el(g-hp,vec2(.080,.072)))); c=mix(c,vec3(.24,.14,.06),smoothstep(.015,-.015,seg(g,hp+vec2(.05*f,0.),hp+vec2(.145*f,-.01),.018,.003)));}
+void main(){vec2 uvp=gl_FragCoord.xy/R; vec2 p0=scr(),p=rot(A.w)*p0*A.z; vec4 m=texture(icem,uvp); vec3 c=seaf(p);
+ float near=0.; for(int i=0;i<16;i++){float a=float(i)*2.399+dith()*6.28,r=sqrt((float(i)+.5)/16.)*.062/A.z; vec4 k=texture(icem,uvp+vec2(cos(a)*R.y/R.x,sin(a))*r*.5); near+=step(.5,k.w);} near/=16.; c=mix(c,vec3(.030,.25,.35),near*.80); c*=1.-.25*step(m.w,-.5);
+ for(int i=0;i<24;i++){float a=T-Hx[i].z; if(a<0.||a>2.6)continue; float d=length(p-Hx[i].xy),r0=.02+.16*a,w=.010+.012*a; float e=(d-r0)/w; c+=vec3(.45,.60,.68)*exp(-e*e)*Hx[i].w*exp(-a*2.2)*.42*(.4+n2(p*30.+float(i))); c+=vec3(.75,.85,.90)*Hx[i].w*exp(-a*3.)*smoothstep(.10,.0,d)*pow(n2(p*90.+float(i)*7.+T*3.),2.)*1.6;}
+ if(m.w>.5){float id=m.w-1.; vec2 q=m.yz; vec3 f; if(id<1.5){vec2 w0=q+(id<.5?C0:C1); float cut=(w0.x-crk(w0.y))*(id<.5?-1.:1.); float d=m.x; if(A.y<.5&&cut<.06)d=max(d,.05); f=snowtop(w0,d,1.); float pr=smoothstep(0.,.03,A.x*1.9-(w0.y+.92)); float wd=.0030+.0085*A.x; if(A.y<.5)f=mix(f,vec3(.010,.09,.16),smoothstep(wd,wd*.3,abs(cut))*pr); else f=mix(f,vec3(.55,.84,.93),smoothstep(.035,.0,cut)*.8);
+   float sd=id<.5?-1.:1.; bird(f,w0-vec2(sd*.26,sd>0.?-.07:.08),.215,-sd,.05*sin(T*1.6+sd)+.10*sd*smoothstep(157.4,158.2,T)*exp(-max(T-158.2,0.)*1.2));}
+  else f=snowtop(q+id,m.x,id); float jolt=0.; for(int i=0;i<24;i++){float a=T-Hx[i].z; if(a>=0.&&a<.5)jolt+=Hx[i].w*exp(-a*7.)*smoothstep(.09,.0,length(p-Hx[i].xy));} f+=vec3(.7,.85,.95)*jolt*.8; c=f;}
+ c+=vec3(.9,.55,.30)*exp(-length(p-vec2(1.2,.9))*1.1)*.12; for(int l=0;l<6;l++){float k=float(l),s=2.4+k*2.; vec2 q=p0*s+vec2(T*(h1(k*3.3)-.5)*.8,T*.35*(h1(k*5.)-.3)); q+=1.2*vec2(n2(q*.5+vec2(T*.3,k*7.)),n2(q*.5+vec2(k*3.,-T*.3)))-.6; vec2 i=floor(q),r=h22(i+k*29.); if(h2(i+k*7.)>B.y)continue; float R0=.055*(.5+h2(i+2.)); c+=smoothstep(R0,R0*.2,length(fract(q)-.2-.6*r))*.42;}
+ o=vec4(max(c,0.),1);}
