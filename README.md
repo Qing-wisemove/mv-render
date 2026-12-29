@@ -7,6 +7,7 @@
 | 作品 | 从一个镜头开始 | 渲染入口 | 成片规格 |
 | --- | --- | --- | --- |
 | [老歌](7-老歌MV/工程/groove/) | [窗灯的明灭](7-老歌MV/工程/groove/pa_take.py) · [唱片变成圆楼](7-老歌MV/工程/groove/pc_take.py) | [Blender 分段渲染](7-老歌MV/工程/groove/pa_take.py) · [合成](7-老歌MV/tools/出片.sh) | 1080p · 24 fps |
+| [玫瑰花的葬礼](8-玫瑰花的葬礼MV/) | [玫瑰小提琴](8-玫瑰花的葬礼MV/工程/花枝/overture.py) · [双手托花](8-玫瑰花的葬礼MV/工程/花枝/eighth.py) | [分镜](8-玫瑰花的葬礼MV/工程/花枝/reel.py) · [渲染](8-玫瑰花的葬礼MV/工程/工具/trial_huazhi.py) | 1080p · 48 fps |
 | [宇宙之大](9-宇宙之大MV/工程/源码冻结-v9/) | [湖面涟漪](9-宇宙之大MV/工程/源码冻结-v9/sc_lake.glsl) · [行星轨道](9-宇宙之大MV/工程/源码冻结-v9/sc_solar.glsl) | [render.py](9-宇宙之大MV/工程/源码冻结-v9/render.py) | 1080p · 24 fps |
 | [如果当时](10-如果当时MV/工程/film2_成片第五版源码/) | [雪原与纸伞](10-如果当时MV/工程/film2_成片第五版源码/hero.py) · [伞面题诗](10-如果当时MV/工程/film2_成片第五版源码/shi.py) | [lapjob.py](10-如果当时MV/工程/film2_成片第五版源码/lapjob.py) | 1080p · 48 fps |
 | [出雨林记](4-出雨林记MV/工程/src/) | [用雨点勾勒轮廓](4-出雨林记MV/工程/src/shots.py) | [render.py](4-出雨林记MV/工程/src/render.py) | 1080p · 24 fps |
@@ -24,6 +25,10 @@
 - 在 `工程/groove` 放入 `wave.npz`、`sound.npz` 和 PNG 贴图。用 Blender 的 Python 环境运行各段脚本。在该目录检查首帧的示例为 `blender -b -P pa_take.py -- --out frames --list 0 --res 1920x1080 --spp 48`。
 - 在 `工程/成片段` 准备 `fa、fb、fc、fd、fe1、ff1、fe2、ff2` 对应的 MKV 文件。项目根目录需放置 `song.mp3`，在 `工程/align` 准备 `t.txt` 与 `t_fix.json`。后期脚本使用 NumPy、Pillow 和 Windows 字体 STZHONGS.TTF。
 - 在作品目录运行 `bash tools/出片.sh`。脚本检查各段帧数，再调用 [样片后期.py](7-老歌MV/tools/样片后期.py) 叠字和封装。
+
+### 玫瑰花的葬礼
+
+采用《花枝》第八稿。水面上是枯枝，开花的温室只出现在倒影里。[funeral.py](8-玫瑰花的葬礼MV/工程/花枝/funeral.py) 编排守灯、放灯和拢花的长镜头，[eighth.py](8-玫瑰花的葬礼MV/工程/花枝/eighth.py) 处理指尖托住花瓣的动作。画面用 ModernGL 分段渲染，字幕与音轨在本地合成。详见[渲染说明](8-玫瑰花的葬礼MV/README.md)。
 
 ### 宇宙之大
 

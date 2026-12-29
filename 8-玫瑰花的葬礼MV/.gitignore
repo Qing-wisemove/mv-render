@@ -1,0 +1,12 @@
+# Local performance and media inputs
+工程/演奏/
+工程/素材/
+工程/花枝分段*/
+工程/封面/
+*.motion.json
+*.npz
+*.so
+*.pkl
+*.hevc
+out/
+__pycache__/
