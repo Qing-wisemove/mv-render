@@ -1,0 +1,22 @@
+# inside the hood: a mat, a low table with a lamp, a lute leaning on the side; hoops and lashings outside
+def at(V):return T(np.atleast_2d(np.array(V,float)))
+H2=Bag()
+for x in(-1.74,-1.22,-.70,-.18,.34):
+    a_=np.linspace(-.10,math.pi+.10,26);H2.tube(at(np.stack([0*a_+x,.625*np.cos(a_),.28+.765*np.sin(a_)],1)),.020,7)
+for q in(.55,1.05,math.pi/2,math.pi-1.05,math.pi-.55):H2.tube(at([(x,.628*math.cos(q),.28+.768*math.sin(q)) for x in np.linspace(-1.80,.40,8)]),.013,6)
+H2.done(plank,True)
+M2=Bag();P=np.array([(-1.7,-.46,.150),(.30,-.46,.150),(.30,.46,.150),(-1.7,.46,.150)]);M2.add(at(P),[(0,1,2,3)]);M2.done(mat_)
+W2=Bag()
+for c_,s_ in(((-.95,.10,.345),(.52,.36,.028)),((-1.16,-.04,.245),(.03,.03,.18)),((-.74,-.04,.245),(.03,.03,.18)),((-1.16,.24,.245),(.03,.03,.18)),((-.74,.24,.245),(.03,.03,.18))):W2.box(at(c_)[0],s_,yaw)
+W2.done(trim_ if 'trim_' in globals() else post)
+q_=at((-.95,.10,.50))[0];L2=Bag();L2.lathe([(.015,-.12),(.055,-.115),(.078,-.04),(.078,.04),(.055,.11),(.015,.12)],q_,18);L2.done(bpy.data.materials.get('boatlamp'),True)
+l=bpy.data.lights.new('in','POINT');l.energy=26;l.color=(1,.54,.22);l.shadow_soft_size=.08;ob=bpy.data.objects.new('in',l);ob.location=q_+np.array([0,0,.16]);ob.visible_glossy=False;S.collection.objects.link(ob)
+# the lute
+b_=np.linspace(0,1,34);w_=.165*np.sin(np.pi*b_**.60)**.8*(1-.40*b_)+.006;tl=.50;ax=np.array([-math.cos(1.12),.0,math.sin(1.12)]);ax=np.array([-.30,.34,.89]);ax/=np.linalg.norm(ax);sd=np.cross(ax,[1.,.25,.2]);sd/=np.linalg.norm(sd);nr=np.cross(sd,ax);o_=np.array([-1.42,-.02,.165]);B_=Bag();an=np.linspace(0,math.tau,30,endpoint=False)
+B_.grid(T(np.stack([o_+ax*.50*b_[:,None]+sd*(w_[:,None]*math.cos(q))+nr*(w_[:,None]*.26*math.sin(q)) for q in an])),True)
+B_.tube(at([o_+ax*.45,o_+ax*.70,o_+ax*.76,o_+ax*.84-nr*.05,o_+ax*.87-nr*.09]),np.array([.027,.020,.020,.016,.010]),9)
+for q in(.70,.735,.77,.805):B_.tube(at([o_+ax*q-sd*.075,o_+ax*q+sd*.075]),.0070,6)
+B_.done(paint('lute',(.16,.070,.030),(.34,.165,.070),9,(1,1,.3),rough=.38),True)
+St=Bag()
+for i in STRS:St.tube(at([o_+ax*.10+sd*(-.021+.014*i)-nr*.046,o_+ax*.72+sd*(-.009+.006*i)-nr*.022]),.0016,4)
+St.done(paint('string',(.45,.43,.36),(.62,.60,.52),20,bump=0))
